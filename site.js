@@ -22,19 +22,6 @@ document.addEventListener('click', e => {if (!menu.contains(e.target)) setMenu(f
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && nav.classList.contains('open')) {setMenu(false);menu.focus()}
 });
-const links = Array.from(nav.querySelectorAll('a'));
-const sections = links.map(link => $(link.hash));
-function indicateSection() {
-  let index = sections.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight*.28);
-  if (scrollY+innerHeight >= root.scrollHeight-3) index = links.length-1;
-  links.forEach((link,i) => {
-    if(i===Math.max(0,index)) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('scroll',indicateSection,{passive:true});
-window.addEventListener('resize',indicateSection);
-indicateSection();
 const dialog = $('dialog');
 document.querySelectorAll('.projects button').forEach(button => {
   button.onclick = () => {
